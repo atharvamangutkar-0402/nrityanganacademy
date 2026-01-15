@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-classical: 'Playfair Display', Georgia, serif;
+    --font-elegant: 'Playfair Display', serif;
+  }
+
+  body {
+    @apply bg-warm-beige text-classical-maroon;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-elegant;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(139, 0, 0, 0.7) 0%,
+      rgba(107, 0, 0, 0.9) 100%
+    );
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:scale-[1.02];
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .backdrop-blur-custom {
+    backdrop-filter: blur(8px);
+  }
+}
